@@ -5,11 +5,7 @@ import Modal from "../modal/Modal.jsx"
 import styles from "./PostList.module.css"
 
 export default function PostList({isPosting, onStopPosting}) {
-  const [posts,setPosts] = useState([
-    {author: "John", content: "React is great"},
-    {author: "Martin", content: "I love React"},
-    {author: "Marc", content: "I like beans!"}
-  ])
+  const [posts,setPosts] = useState([])
 
   function addPostHandler(newPost) {
     setPosts(existing => [newPost, ...existing])
@@ -27,11 +23,16 @@ export default function PostList({isPosting, onStopPosting}) {
   return (
     <>
       {isPosting && modalContent}
-      <ul className={styles.posts}>
+      {posts.length > 0 && <ul className={styles.posts}>
         {posts.map((el, idx) => {
           return <Post author={el.author} content={el.content} key={idx} />
         })}
-      </ul>
+      </ul>}
+      {posts.length === 0 && (
+        <div style={{textAlign: "center", color: "white"}}>
+          <h2>No Posts Yet</h2>
+          <p>Try Adding One</p>
+        </div>)}
     </>
   )
 }
