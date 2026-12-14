@@ -8,11 +8,11 @@ export default function PostList({isPosting, onStopPosting}) {
   const [posts,setPosts] = useState([
     {author: "John", content: "React is great"},
     {author: "Martin", content: "I love React"},
-    {author: "Mark", content: "I hate react!"}
+    {author: "Marc", content: "I like beans!"}
   ])
 
   function addPostHandler(newPost) {
-    setPosts([...posts, newPost])
+    setPosts(existing => [newPost, ...existing])
     onStopPosting()
   }
 
@@ -20,7 +20,7 @@ export default function PostList({isPosting, onStopPosting}) {
   if (isPosting) {
     modalContent = 
       <Modal clickHandler={onStopPosting}>
-        <NewPost onAddPost={addPostHandler} />
+        <NewPost onAddPost={addPostHandler} onCancel={onStopPosting} />
       </Modal>
   }
 

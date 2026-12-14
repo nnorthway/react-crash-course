@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import styles from "./NewPost.module.css"
 
-export default function NewPost({onAddPost}) {
+export default function NewPost({onAddPost, onCancel}) {
   const authorRef = useRef(null)
   const contentRef = useRef(null)
 
@@ -12,6 +12,11 @@ export default function NewPost({onAddPost}) {
       content: contentRef.current?.value
     }
     onAddPost(newPost)
+  }
+
+  function cancelHandler(e) {
+    e.preventDefault()
+    onCancel()
   }
   return (
     <>
@@ -25,6 +30,7 @@ export default function NewPost({onAddPost}) {
           <textarea name="content" id="content" type="content" ref={contentRef}></textarea>
         </div>
         <div className={styles.actions}>
+          <button type="button" onClick={cancelHandler}>Cancel</button>
           <button type="submit">Submit</button>
         </div>
       </form>
