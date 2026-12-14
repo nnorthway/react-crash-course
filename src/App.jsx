@@ -1,9 +1,16 @@
+import { useState } from "react"
 import PostList from "./components/postList/PostList.jsx"
+import Header from "./components/header/Header.jsx"
 
 function App() {
+  const [modalIsOpen, setModalIsOpen] = useState(true)
+
+  function toggleModal() {
+    setModalIsOpen(p => !p)
+  }
   return <main>
-    <h1>React Posts</h1>
-    <PostList />
+    <Header onAddPost={toggleModal} />
+    <PostList isPosting={modalIsOpen} onStopPosting={toggleModal} />
   </main>
 }
 
