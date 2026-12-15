@@ -5,19 +5,27 @@ import Modal from "../modal/Modal.jsx"
 import styles from "./PostList.module.css"
 
 export default function PostList({isPosting, onStopPosting}) {
-  const [posts,setPosts] = useState([])
-  const [loading,setLoading] = useState(false)
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [hasError, setHasError] = useState(false)
 
   useEffect(() => {
     async function fetchPosts() {
+      setLoading(true)
       const rsp = await fetch("http://localhost:8080/posts")
+      if (!rsp.ok) {
+        setLoading(false)
+        setHasError(true)
+        setError(rsp.statusText)
+        return
+      }
       const data = await rsp.json()
       setPosts(data.posts)
+      setLoading(false)
     }
-    setLoading(true)
     fetchPosts()
-    setLoading(false)
-  }, [posts])
+  }, [])
 
 
   function addPostHandler(newPost) {
@@ -48,12 +56,18 @@ export default function PostList({isPosting, onStopPosting}) {
           return <Post author={el.author} content={el.content} key={idx} />
         })}
       </ul>}
-      {posts.length === 0 && !loading && (
+      {loading && <div style={{textAlign: "center", color: "white"}}><h2>Loading...</h2></div>}
+      {hasError && (
+        <div style={{textAlign: "center", color: "white"}}>
+          <h2>There was a problem</h2>
+          <p>Please try again.<br />Error: {error}</p>
+        </div>)
+      }
+      {posts.length === 0 && !loading && !hasError && (
         <div style={{textAlign: "center", color: "white"}}>
           <h2>No Posts Yet</h2>
           <p>Try Adding One</p>
         </div>)}
-      {loading && <div style={{textAlign: "center", color: "white"}}><h2>Loading...</h2></div>}
     </>
   )
 }
