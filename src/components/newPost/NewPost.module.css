@@ -4,7 +4,7 @@
   width: 20rem;
   display: flex;
   flex-direction: column;
-  gap: 1em;
+  gap: .5em;
 }
 
 .form label {
@@ -14,15 +14,10 @@
   font-weight: bold;
 }
 
-.form .input_field {
-  display: flex;
-  flex-direction: column;
-  gap: .5em;
-}
-
 .form input,
 .form textarea {
   display: block;
+  width: 100%;
   font: inherit;
   padding: 0.5rem;
   border-radius: 6px;
@@ -34,6 +29,7 @@
 .actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 0.5rem;
 }
 
@@ -51,10 +47,12 @@
   background-color: #23014a;
 }
 
-.actions button[type='button'] {
+.actions a {
   background-color: transparent;
+  text-decoration: none;
+  color: #e5d5f7;
 }
 
-.actions button[type='button']:hover {
+.actions a:hover {
   color: #d1bee6;
 }

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 import { MdPostAdd, MdMessage } from "react-icons/md"
 import styles from "./Header.module.css"
 
@@ -9,10 +11,10 @@ export default function Header({onAddPost}) {
         React Poster
       </h1>
       <p>
-        <button className={styles.button} onClick={onAddPost}>
+        <Link className={styles.button} to="new">
           <MdPostAdd size={18} />
           New Post
-        </button>
+        </Link>
       </p>
     </header>
   )
