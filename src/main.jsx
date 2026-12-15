@@ -6,6 +6,7 @@ import NewPost, { action as newPostAction } from "./components/newPost/NewPost.j
 import RootLayout from "./routes/RootLayout.jsx"
 
 import "./index.css"
+import PostDetails, {loader as postLoader} from './routes/postDetails/PostDetails.jsx'
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,11 @@ const router = createBrowserRouter([
             path: "/new",
             element: <NewPost />,
             action: newPostAction
+          },
+          {
+            path: "/:id", 
+            element: <PostDetails />,
+            loader: postLoader
           }
         ]
       },

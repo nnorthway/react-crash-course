@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router-dom"
-import Post from "../post/Post.jsx"
+import Post from "../../components/post/Post.jsx"
 import styles from "./PostList.module.css"
 
 export default function PostList() {
@@ -9,7 +9,7 @@ export default function PostList() {
     <>
       {posts.length > 0 && <ul className={styles.posts}>
         {posts.map((el, idx) => {
-          return <Post author={el.author} content={el.content} key={idx} />
+          return <Post author={el.author} content={el.content} key={idx} id={el.id} />
         })}
       </ul>}
       {posts.length === 0 && (
