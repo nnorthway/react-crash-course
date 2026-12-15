@@ -4,7 +4,7 @@ import Header from "./components/header/Header.jsx"
 import "./index.css"
 
 function App() {
-  const [modalIsOpen, setModalIsOpen] = useState(true)
+  const [modalIsOpen, setModalIsOpen] = useState(false)
 
   function toggleModal() {
     setModalIsOpen(p => !p)
